@@ -87,6 +87,7 @@ header .in{gap:12px}header a{font-size:14px}.find input{padding:0 14px}#top{heig
 .view{border-radius:22px;height:min(62vh,520px)}.chips,.info{padding-left:0}.info,#go ul{grid-template-columns:minmax(0,1fr)}.head{left:18px}
 #tags button{height:38px;padding:0 13px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.zoomed .head{right:auto;left:12px;top:12px;padding:8px 14px;border-radius:16px;background:color-mix(in srgb,var(--bg) 88%,transparent)}.zoomed .head h2{font-size:20px}.zoomed .head p{display:none}#quit{flex:none;white-space:nowrap}
 .Bd{fill:none;stroke:light-dark(#1c7a4a,#4ccf8b);stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none}
 .fi{pointer-events:none}.fi circle{fill:var(--bg);stroke:var(--sub)}.fi text{fill:var(--sub);font-weight:600;text-anchor:middle;dominant-baseline:central}.fi.on circle{fill:var(--key);stroke:var(--key)}.fi.on text{fill:var(--on)}
 #card{position:absolute;left:16px;bottom:72px;width:min(380px,calc(100% - 32px));max-height:min(62%,400px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 16px 40px rgb(0 0 0/.14);z-index:3}#card[hidden]{display:none}
@@ -99,7 +100,7 @@ header .in{gap:12px}header a{font-size:14px}.find input{padding:0 14px}#top{heig
 </style>
 </head>
 <body>
-<header><div class="in"><a href="#top">豊洲キャンパスマップ</a>
+<header><div class="in"><a href="#top">豊洲キャンパスマップ</a><a href="omiya/" style="font-weight:500;font-size:14px;opacity:.65">大宮へ</a>
 <div class="find" role="search"><input id="q" type="search" placeholder="教室番号、先生、研究分野" aria-label="場所を検索" autocomplete="off" aria-controls="hits"><div id="hits" hidden></div></div></div></header>
 <main>
 <section id="top"><div class="in"><h1>豊洲キャンパス</h1><p>4つの棟、42のフロア、173の研究室。中まで歩いて確かめられる。</p><button id="play" type="button">キャンパスを探検する</button></div><div id="gl" aria-hidden="true"></div><div id="tags"></div></section>
