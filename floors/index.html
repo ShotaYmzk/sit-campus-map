@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>豊洲キャンパス 全フロアの地図</title>
+<meta name="description" content="豊洲キャンパスの全フロアを、スクロールだけで続けて見られる地図(非公式)"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#000);--ink:light-dark(#111113,#f5f5f7);--sub:light-dark(#66666c,#98989f);--line:light-dark(#e3e3e8,#29292d);
+--pane:light-dark(#f5f5f7,#0d0d0f);--hall:light-dark(#fff,#1b1b1e);--room:light-dark(#e4e4ea,#333338);--util:light-dark(#d2d2d9,#26262a);--out:light-dark(#ededf0,#141416);
+--wall:light-dark(#b4b4bd,#55555d);--edge:light-dark(#2b2b30,#a9a9b2);--fur:light-dark(#fff,#4a4a52);--cha:light-dark(#a3a3ad,#77777f);--key:light-dark(#0068d6,#3b9bff);--on:light-dark(#fff,#001428)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;font-feature-settings:"palt";overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--key);outline-offset:3px}
+h1,h2,h3,p{margin:0;font-weight:600}p{font-weight:400}h1,h2{letter-spacing:-.02em;line-height:1.1;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:1240px;margin-inline:auto;padding-inline:max(20px,3vw)}
+
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
+header .in{display:flex;align-items:center;gap:16px;height:60px}
+header a{flex:none;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap}
+.find{position:relative;margin-left:auto;width:min(320px,100%)}
+.find input{width:100%;height:44px;border:0;border-radius:22px;padding:0 18px;background:var(--pane);font-size:16px}
+.find input::placeholder{color:var(--sub)}
+
+
+
+
+
+
+h1{font-size:clamp(36px,6vw,64px)}
+
+
+
+.flat .flat 
+
+
+.tabs{display:flex;gap:clamp(18px,3.4vw,44px);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;font-size:clamp(24px,3.4vw,40px);font-weight:600;letter-spacing:-.02em;color:color-mix(in srgb,var(--sub) 62%,var(--bg));min-height:52px;transition:color .2s}.tabs button:hover,.tabs [aria-selected=true]{color:var(--ink)}
+.work{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;margin-top:20px}
+
+
+
+.view{position:relative;background:var(--pane);border-radius:28px;height:clamp(420px,calc(100svh - 268px),760px);overflow:hidden}
+.zoomed 
+.zoom{position:absolute;right:16px;bottom:16px;display:flex;border-radius:22px;background:var(--bg);border:1px solid var(--line)}.zoom button{width:46px;height:44px;font-size:20px;line-height:1}.zoom button+button{border-left:1px solid var(--line)}
+.north{position:absolute;right:20px;top:18px;font-size:14px;color:var(--sub);text-align:center;line-height:1.1}.north svg{display:block;margin:0 auto 2px}
+.head{position:absolute;left:24px;top:18px;right:70px;pointer-events:none}.head h2{font-size:clamp(26px,3vw,38px)}.head p{color:var(--sub);font-size:15px;margin-top:4px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:16px;padding-left:84px}
+.chips button{flex:none;height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);font-size:15px;transition:background .2s,color .2s}.chips button:hover{border-color:var(--sub)}.chips [aria-pressed=true]{background:var(--key);border-color:var(--key);color:var(--on)}
+.info{padding-left:84px;margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;font-size:16px}.info p{color:var(--sub);max-width:44em}.info b{font-weight:500;color:var(--ink)}
+svg .t{fill:var(--ink);font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:var(--room);stroke-linejoin:round}
+.R{stroke:var(--wall);vector-effect:non-scaling-stroke;stroke-width:1;transition:fill .25s}.R.c{fill:var(--hall)}.R.x{fill:var(--util)}.R.l,.R.r,.R.f,.R.s,.R.o,.R.w{fill:var(--room);cursor:pointer}.R.g{fill:url(#dots)}.R.v{fill:url(#hat)}.R.on{fill:var(--key)!important}
+.t.on{fill:var(--on);stroke:var(--key)}
+.S{stroke:var(--edge);stroke-width:1;vector-effect:non-scaling-stroke;fill:none}.L{fill:var(--ink)}.L.on{fill:var(--key)}.O{fill:none;stroke:var(--edge);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.i{fill:var(--bg);font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}.i.d{fill:var(--sub)}.i.d.on{fill:var(--on)}
+
+
+
+
+
+
+
+.F1{fill:var(--fur);stroke:var(--wall);stroke-width:.6;vector-effect:non-scaling-stroke;pointer-events:none}.F2{fill:var(--cha);pointer-events:none}
+
+
+.pill{background:rgb(255 255 255/.9);color:#111113;border-radius:22px;height:44px;padding:0 18px;font-weight:600;box-shadow:0 4px 18px rgb(0 0 0/.12)}
+
+
+
+
+
+
+@media(hover:hover) and (pointer:fine){}@media(max-width:760px){}
+
+
+footer{padding-block:36px 56px;color:var(--sub);font-size:14px}footer p{max-width:62em}footer p+p{margin-top:8px}footer a{color:inherit}
+@media(max-width:760px){
+header .in{gap:12px}header a{font-size:14px}.find input{padding:0 14px}
+.work{grid-template-columns:minmax(0,1fr);gap:12px}
+.view{border-radius:22px;height:min(62vh,520px)}.chips,.info{padding-left:0}.info,.head{left:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.zoomed .head{right:auto;left:12px;top:12px;padding:8px 14px;border-radius:16px;background:color-mix(in srgb,var(--bg) 88%,transparent)}.zoomed .head h2{font-size:20px}.zoomed .head p{display:none}
+.Bd{fill:none;stroke:light-dark(#1c7a4a,#4ccf8b);stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none}
+.fi{pointer-events:none}.fi circle{fill:var(--bg);stroke:var(--sub)}.fi text{fill:var(--sub);font-weight:600;text-anchor:middle;dominant-baseline:central}.fi.on circle{fill:var(--key);stroke:var(--key)}.fi.on text{fill:var(--on)}
+
+
+
+
+
+
+@media(max-width:760px){}
+.O.pl{stroke-dasharray:3 5;stroke-width:1.2;opacity:.6}.Xl{fill:none;stroke:var(--edge);stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}
+html{scroll-padding-top:72px;scroll-behavior:auto}body{padding-bottom:env(safe-area-inset-bottom)}
+.top{display:flex;align-items:center;gap:12px;padding-block:10px}.top>a{display:flex;align-items:center;gap:6px;min-height:44px;color:var(--key);font-weight:600;text-decoration:none}.top svg{width:20px;height:20px}.top .seg{margin-left:auto}
+.seg{display:flex;background:var(--pane);border-radius:18px;padding:3px;flex:none}.seg>*{height:30px;line-height:30px;padding:0 13px;border-radius:15px;font-size:14px;font-weight:600;color:var(--sub);text-decoration:none}.seg b{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.14)}
+.ttl{padding-block:14px 18px}.ttl h1{font-size:clamp(30px,5vw,52px)}.ttl p{color:var(--sub);margin-top:8px}
+#bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+#bar .in{display:flex;gap:10px;align-items:center;height:60px}#bs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}#bs button{flex:none;height:44px;padding:0 12px;border-radius:22px;font-weight:600;color:var(--sub);white-space:nowrap}#bs .on{background:var(--ink);color:var(--bg)}
+#sel{flex:none;width:112px;height:44px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:0 10px}#sel.on{background:var(--key);color:var(--on);border-color:var(--key)}
+main{padding-right:0}.bd>h2{font-size:clamp(28px,4vw,44px);padding-block:36px 4px}.fl{padding-block:22px 30px;padding-right:38px;border-bottom:1px solid var(--line)}
+.fl h3{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.02em}.fl h3 small{display:inline-block;font-size:15px;font-weight:400;letter-spacing:0;color:var(--sub);margin-left:10px}
+.mp{margin-top:12px;background:var(--pane);border-radius:20px;overflow:hidden}.mp svg{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.rm{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.rm button{min-height:40px;padding:6px 14px;border-radius:20px;background:var(--pane);font-size:14px;text-align:left;line-height:1.35}.rm .on{background:var(--key);color:var(--on)}.rm .mo{background:none;color:var(--key);font-weight:600}
+.pv{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:12px}.pv a{position:relative;flex:none;width:150px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;background:#ccc}.pv img{width:100%;height:100%;object-fit:cover;display:block}.pv b{position:absolute;inset:auto 0 0;padding:20px 10px 7px;font-size:13px;line-height:1.3;font-weight:600;background:linear-gradient(transparent,rgb(0 0 0/.75))}
+#rail{position:fixed;right:max(2px,env(safe-area-inset-right));top:calc(50% + 30px);transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;touch-action:none;transition:opacity .2s;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:18px;padding:4px 0}#rail button{width:40px;height:min(34px,calc((100svh - 130px)/15));font-size:14px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;border-radius:12px}#rail .on{background:var(--ink);color:var(--bg)}
+#sh{position:fixed;left:0;right:0;bottom:0;z-index:20;margin-inline:auto;width:min(520px,100%);background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgb(0 0 0/.18)}#sh[hidden]{display:none}#sh h4{margin:0 44px 0 0;font-size:19px;line-height:1.35}#sh p{color:var(--sub);font-size:15px;margin-top:4px}#sh .x{position:absolute;right:8px;top:8px;width:44px;height:44px;font-size:24px;color:var(--sub)}#sh div{display:flex;gap:8px;margin-top:14px}#sh a{flex:1;height:48px;line-height:48px;text-align:center;border-radius:24px;font-weight:600;text-decoration:none;background:var(--key);color:var(--on)}#sh a+a{background:var(--pane);color:var(--ink)}
+footer{padding-block:28px 48px}@media(min-width:900px){.fl .mp{max-height:78vh}#rail{right:20px}}
+@media(max-width:760px){.in{padding-inline:16px}.fl{padding-right:30px}.fl h3 small{display:block;margin:4px 0 0}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hat" width="1.4" height="1.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.4" height="1.4" style="fill:var(--pane)"/><path d="M0 0V1.4" style="stroke:var(--wall)" stroke-width=".16"/></pattern><pattern id="dots" width="1.5" height="1.5" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" style="fill:var(--out)"/><circle cx=".75" cy=".75" r=".14" style="fill:var(--wall)"/></pattern></defs></svg>
+<div class="in top"><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>トップへ</a><div class="seg"><b>豊洲</b><a href="../omiya/floors/">大宮</a></div></div>
+<div class="in ttl"><h1>豊洲の全フロア</h1><p>下へスクロールすると、次の階が出てきます。部屋を押すと名前と行き方が出ます。</p></div>
+<div id="bar"><div class="in"><div id="bs" role="group" aria-label="棟"></div><select id="sel" aria-label="色をつける場所"></select></div></div>
+<main id="m"></main><nav id="rail" aria-label="階"></nav><div id="sh" role="dialog" hidden></div>
+<footer><div class="in"><p>個人が作成した非公式の地図です。部屋割りは大学の「CAMPUS DIARY 2026」の階別案内図をもとに描き直しました。扉の位置と家具は推定です。</p><p>位置の基準: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p></div></footer>
+<script>
+(async()=>{
+const J=await(await fetch('../data.json?v=d05011d3')).json(),ST=J.sty,LB=J.labs;
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const flat=s=>s.replace(/\n/g,''),fn=f=>f==='B1'?'地下1階':f+'階',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const CH=[['r','教室'],['f','食事・売店'],['s','図書館・学習'],['w','トイレ'],['e','エレベーター'],['t','階段・エスカレーター'],['l','研究室・実験室'],['o','窓口・会議室'],['1','AED'],['2','自動販売機・給水'],['3','多機能トイレ']],FI={a:['1','AED'],v:['2','自販'],u:['2','水'],m:['3','多目'],c:['3','車']};
+const path=p=>p.map(r=>{let s='';for(let i=0;i<r.length;i+=2)s+=(i?'L':'M')+r[i]+' '+(-r[i+1]);return s+'Z'}).join('');
+const fur=f=>{let a='',b='',wb='';const F=f.F;for(let i=0;i<F.length;i+=4){const[k,w,d]=ST[F[i]],x=F[i+1]/20,y=-F[i+2]/20,r=-F[i+3]*Math.PI/180,c=Math.cos(r),s=Math.sin(r),W=w/2,E=d/2,p=(u,v)=>(x+u*c-v*s).toFixed(2)+' '+(y+u*s+v*c).toFixed(2),q=`M${p(-W,-E)}L${p(W,-E)}L${p(W,E)}L${p(-W,E)}Z`;k==='w'?wb+=`M${p(-W,0)}L${p(W,0)}`:k==='c'||k==='s'?b+=q:a+=q}return`<path class="F2" d="${b}"/><path class="F1" d="${a}"/><path class="Bd" d="${wb}"/>`};
+let cat='',pk=null;const D0=J.b,D=D0;
+const draw=(f,svg)=>{const q=r=>`x="${r[0]}" y="${-r[3]}" width="${r[1]-r[0]}" height="${r[3]-r[2]}"`;
+ const tick=(r,g)=>{const lx=r[1]-r[0]>r[3]-r[2],n=Math.max(3,Math.round((lx?r[1]-r[0]:r[3]-r[2])/g));let s='';for(let i=1;i<n;i++){const t=(lx?r[0]:r[2])+(lx?r[1]-r[0]:r[3]-r[2])*i/n;s+=lx?`M${t} ${-r[3]}V${-r[2]}`:`M${r[0]} ${-t}H${r[1]}`}return s};
+ const box=(r,g)=>`<g class="tk"><rect class="R c" ${q(r)}/><path class="S" d="${tick(r,g)}"/></g>`;
+ svg.innerHTML=``+
+ f.r.map((r,i)=>`<path class="R ${r[0]}" data-i="${i}" fill-rule="evenodd" d="${path(r[1])}"/>`).join('')+f.v.map(r=>`<rect class="R v" ${q(r)}/>`).join('')+(f.x?`<path class="Xl" d="${f.x.reduce((a,v,i)=>a+(i%4===0?'M'+v:i%4===1?' '+-v:i%4===2?'L'+v:' '+-v),'')}"/>`:'')+fur(f)+`<path class="O${f===D[0].fl.find(q=>q.f==="1")?" pl":""}" fill-rule="evenodd" d="${path(f.o)}"/>`+f.s.map(r=>box(r,.5)).join('')+f.e.map(r=>box(r,.9)).join('')+
+ f.l.map(r=>`<rect class="L" x="${r[0]+.08}" y="${-r[3]+.08}" width="${r[1]-r[0]-.16}" height="${r[3]-r[2]-.16}" rx=".3"/>`).join('')+'<g id="lab"></g>';};
+
+const labels=(svg,f,s,pick)=>{const g=svg.querySelector('#lab');if(!g)return;let o='';
+ f.w.forEach(p=>{const z=Math.min(13,1.5*s)/s;if(z*s>7)o+=`<text class="i d ${cat==='w'?'on':''}" x="${p[0]}" y="${-p[1]}" font-size="${z}">WC</text>`});
+ f.l.forEach(r=>{const z=Math.min(r[1]-r[0],r[3]-r[2])*.5;if(z*s>6)o+=`<text class="i" x="${(r[0]+r[1])/2}" y="${-(r[2]+r[3])/2}" font-size="${z}">EV</text>`});
+ const used=[],ord=f.n.map((_,k)=>k).sort((a,b)=>(b===pick)-(a===pick));ord.forEach(k=>{const n=f.n[k],L=n[2].split('\n'),wd=t=>[...t].reduce((a,c)=>a+(c.charCodeAt(0)<256?.6:1),0),m=Math.max(...L.map(wd)),on=pick===k,room=n[3]*s-4;let z=Math.min(17,Math.max(12,1.6*s),on?17:room/m);if(z<8.6&&!on)return;z=Math.max(z,on?13:9);{const w=m*z/2+1,h=L.length*z*.6+1,x=n[0]*s,y=-n[1]*s;if(!on&&used.some(u=>Math.abs(u[0]-x)<u[2]+w&&Math.abs(u[1]-y)<u[3]+h))return;used.push([x,y,w,h])}
+  const lit=n[4]>=0&&(on||cat&&f.r[n[4]][0]===cat);o+=`<text class="t ${lit||on?'on':''}" x="${n[0]}" y="${-n[1]}" font-size="${z/s}" stroke-width="${3/s}" ${on&&n[4]<0?'style="fill:var(--key)"':''}>`+L.map((t,i)=>`<tspan x="${n[0]}" dy="${i?1.2*z/s:-(L.length-1)*.6*z/s}">${esc(t)}</tspan>`).join('')+'</text>'});
+ f.fac.forEach(q=>{const[c,t]=FI[q[0]],on=cat===c,r=(on?12:Math.min(9,Math.max(3.2,s*.62)))/s;if(cat&&!on&&'123'.includes(cat))return;o+=`<g class="fi ${on?'on':''}"><circle cx="${q[1]}" cy="${-q[2]}" r="${r}" stroke-width="${1/s}"/>${on||r*s>7.4?`<text x="${q[1]}" y="${-q[2]}" font-size="${(on?(t.length>2?8.5:10):7.4)/s}">${t}</text>`:''}</g>`});
+ g.innerHTML=o};
+
+const m=$('m'),A=[];
+D0.forEach((b,i)=>{const L=b.fl.map((f,j)=>[f,j]).filter(([f])=>f.f!=='外'&&f.o.length);if(!L.length)return;L.sort((p,q)=>(p[0].f==='B1')-(q[0].f==='B1'));const s=document.createElement('section');s.className='bd in';s.innerHTML=`<h2>${esc(b.n)}</h2>`;
+ for(const[f,j]of L){let a=1e9,c=-1e9,d=1e9,e=-1e9;f.o.forEach(r=>{for(let n=0;n<r.length;n+=2){a=Math.min(a,r[n]);c=Math.max(c,r[n]);d=Math.min(d,-r[n+1]);e=Math.max(e,-r[n+1])}});const g=Math.max(1.5,(c-a)*.03);a-=g;c+=g;d-=g;e+=g;
+  const o=document.createElement('article');o.className='fl';o.id=b.id+'-'+f.f.toLowerCase();o.innerHTML=`<h3>${fn(f.f)}<small>${esc(f.t||'')}</small></h3><div class="mp" style="aspect-ratio:${(c-a).toFixed(1)}/${(e-d).toFixed(1)}"></div><div class="pv" hidden></div><div class="rm"></div>`;s.append(o);
+  const q={b,i,f,j,o,vb:[a,d,c-a,e-d],svg:null,all:false};o.q=q;A.push(q);rooms(q)}
+ m.append(s)});
+function rooms(q){const seen=new Set(),L=[];q.f.n.forEach((n,k)=>{const t=n[5];if(seen.has(t)||/吹き抜け/.test(t))return;seen.add(t);const l=n[6]>=0?LB[n[6]]:null;L.push([k,l&&l[1]?l[1]:t,n[3]])});L.sort(L.filter(x=>/^\d/.test(x[1])).length>L.length/2?(a,b)=>a[1].localeCompare(b[1],'ja',{numeric:true}):(a,b)=>b[2]-a[2]);const N=q.all||L.length<=9?L.length:8;
+ q.o.querySelector('.rm').innerHTML=L.slice(0,N).map(([k,t])=>`<button data-k="${k}" class="${pk&&pk.q===q&&pk.k===k?'on':''}">${esc(t)}</button>`).join('')+(N<L.length?`<button class="mo">ほか${L.length-N}室</button>`:'')}
+const width=q=>q.o.querySelector('.mp').clientWidth;
+const paint=q=>{if(!q.svg)return;const f=q.f,k=pk&&pk.q===q?pk.k:null,t=k!=null?f.n[k][4]:-1;q.svg.querySelectorAll('.R[data-i]').forEach(e=>e.classList.toggle('on',+e.dataset.i===t||cat!==''&&cat===f.r[e.dataset.i][0]));q.svg.querySelectorAll('.L').forEach(e=>e.classList.toggle('on',cat==='e'));q.svg.querySelectorAll('.tk .R').forEach(e=>e.classList.toggle('on',cat==='t'));labels(q.svg,f,width(q)/q.vb[2],k)};
+const make=q=>{if(q.svg)return;const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox',q.vb.join(' '));s.setAttribute('role','img');s.setAttribute('aria-label',q.b.n+' '+fn(q.f.f)+'の地図');q.svg=s;draw(q.f,s);q.o.querySelector('.mp').append(s);paint(q)};
+const drop=q=>{if(q.svg){q.svg.remove();q.svg=null}};
+/* 近づいた階だけ描き、遠ざかった階は片づける */
+const io=new IntersectionObserver(E=>E.forEach(e=>e.isIntersecting?make(e.target.q):drop(e.target.q)),{rootMargin:'1400px 0px'});A.forEach(q=>io.observe(q.o));
+const pick=(q,k)=>{const old=pk;pk=k==null||pk&&pk.q===q&&pk.k===k?null:{q,k};for(const x of new Set([old&&old.q,q]))if(x){paint(x);rooms(x)}const s=$('sh');s.hidden=!pk;if(!pk)return;const n=q.f.n[k],l=n[6]>=0?LB[n[6]]:null,h='../#'+q.b.id+'-'+q.f.f.toLowerCase()+':'+k;
+ s.innerHTML=`<button class="x" aria-label="閉じる">×</button><h4>${esc(l&&l[1]?l[1]:n[5])}</h4><p>${esc(q.b.n)} ${fn(q.f.f)}${l?' / '+esc(l[2]):''}</p>${l&&l[5]?`<p>${esc(l[5])}</p>`:''}<div><a href="${h}w">ここまで歩く</a><a href="${h}">拡大できる地図</a></div>`;s.querySelector('.x').onclick=()=>pick(q,null)};
+let sx=0,sy=0;m.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+m.addEventListener('click',e=>{const a=e.target.closest('.fl');if(!a)return;const q=a.q;if(e.target.closest('.mo')){q.all=true;rooms(q);return}const b=e.target.closest('[data-k]');if(b){pick(q,+b.dataset.k);return}const r=e.target.closest('.R[data-i]');if(r&&Math.hypot(e.clientX-sx,e.clientY-sy)<8){const k=q.f.n.findIndex(n=>n[4]===+r.dataset.i);pick(q,k<0?null:k)}});
+$('sel').innerHTML='<option value="">色をつける</option>'+CH.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');$('sel').onchange=e=>{cat=e.target.value;e.target.classList.toggle('on',!!cat);A.forEach(paint)};
+/* 棟と階の目次。スクロールに合わせて動く */
+const BL=D0.filter(b=>A.some(q=>q.b===b));$('bs').innerHTML=BL.map(b=>`<button data-b="${b.id}">${esc(b.n.replace(/\(.*/,''))}</button>`).join('');
+let now=null;const sync=()=>{$('rail').style.cssText=$('bar').getBoundingClientRect().top>4?'opacity:0;pointer-events:none':'';let c=A[0];for(const q of A){const r=q.o.getBoundingClientRect();if(r.top<innerHeight*.4)c=q;if(r.top<innerHeight+700&&r.bottom>-700)make(q)}if(scrollY>300&&scrollY+innerHeight>document.documentElement.scrollHeight-4)c=A[A.length-1];if(c===now)return;const nb=!now||now.b!==c.b;now=c;
+ if(nb){$('rail').innerHTML=A.filter(q=>q.b===c.b).map(q=>`<button data-f="${q.o.id}" aria-label="${fn(q.f.f)}">${q.f.f}</button>`).join('');for(const b of $('bs').children){const on=b.dataset.b===c.b.id;b.classList.toggle('on',on);if(on)$('bs').scrollTo({left:b.offsetLeft-$('bs').offsetLeft-20})}}
+ for(const b of $('rail').children)b.classList.toggle('on',b.dataset.f===c.o.id);try{history.replaceState(null,'','#'+c.o.id)}catch(e){}};
+const to=id=>{const e=document.getElementById(id);if(e){scrollTo(0,e.getBoundingClientRect().top+scrollY-62);sync()}};
+$('bs').onclick=e=>{const b=e.target.closest('button');if(b)to(A.find(q=>q.b.id===b.dataset.b).o.id)};
+const scrub=e=>{const t=document.elementFromPoint($('rail').getBoundingClientRect().left+20,e.clientY),b=t&&t.closest('#rail button');if(b&&b.dataset.f!==(now&&now.o.id)){to(b.dataset.f);sync()}};
+$('rail').addEventListener('pointerdown',e=>{$('rail').setPointerCapture(e.pointerId);scrub(e)});$('rail').addEventListener('pointermove',e=>{if(e.buttons)scrub(e)});$('rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b)to(b.dataset.f)});
+let st=0;addEventListener('scroll',()=>{if(!st)st=setTimeout(()=>{st=0;sync()},90)},{passive:true});
+const id=decodeURIComponent(location.hash.slice(1));if(id)to(id);sync();
+let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;A.forEach(paint)}});
+/* その階に写真画質の場所があれば、写真を並べる */
+const P=await fetch('../pano/index.json?v=0e12bccd').then(r=>r.json()).catch(()=>null);if(P){const y=now&&now.o.getBoundingClientRect().top;for(const q of A){const G=P.g.filter(g=>g.b===q.b.id&&g.f===q.f.f);if(!G.length)continue;const v=q.o.querySelector('.pv');v.hidden=false;v.innerHTML=G.map(g=>`<a href="../#spot=${g.id}"><img loading="lazy" alt="" src="../pano/${g.id}_${g.p[0][2]}/t.webp"><b>${esc(g.n)}を歩く</b></a>`).join('')}if(now&&scrollY>300)scrollBy(0,now.o.getBoundingClientRect().top-y)}
+})().catch(e=>{console.error(e);document.getElementById('m').innerHTML='<p class="in">地図を読み込めませんでした。ページを開き直してください。</p>'});
+</script></body></html>
